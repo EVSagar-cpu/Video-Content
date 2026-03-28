@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Script-to-Video AI Model Guide 2026 — Complete</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0c10;--surface:#12151b;--surface2:#1a1e27;--surface3:#222833;
+  --border:#262d3a;--border2:#333c4d;
+  --text:#e4e7ec;--text2:#8b95a5;--text3:#5c667a;
+  --accent:#4c8dff;--accent2:#7b5cfc;--accent3:#22d3ee;
+  --green:#2dd4a0;--yellow:#f5bf24;--red:#f06565;--orange:#f59e0b;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1440px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.hero{text-align:center;padding:3.5rem 1rem 2.5rem;position:relative}
+.hero::before{content:'';position:absolute;top:-60%;left:20%;width:60%;height:180%;background:radial-gradient(ellipse,rgba(76,141,255,.07),transparent 65%);pointer-events:none}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4.5vw,3rem);letter-spacing:-.02em;margin-bottom:.6rem}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--text2);max-width:720px;margin:0 auto 1.5rem;font-size:.98rem}
+.badges{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}
+.badges span{background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:.3rem .8rem;font-size:.73rem;color:var(--text2);font-weight:500}
+.badges .hl{border-color:rgba(76,141,255,.35);color:var(--accent)}
+
+/* PIPELINE */
+.pipeline{margin:2rem 0;padding:1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.pipe-row{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.pipe-row:last-child{margin-bottom:0}
+.pipe-label{font-size:.62rem;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;width:80px;flex-shrink:0;text-align:right;padding-right:8px}
+.pstep{flex:1;min-width:80px;text-align:center;padding:.5rem .4rem;background:var(--surface2);border-radius:7px;border:1px solid var(--border2)}
+.pstep.new{border-color:var(--accent2);background:rgba(123,92,252,.08)}
+.pstep .sl{font-size:.58rem;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.pstep .sn{font-weight:600;font-size:.75rem;margin-top:1px}
+.parr{color:var(--text3);font-size:.9rem;flex-shrink:0;padding:0 1px}
+.pipe-down{text-align:center;color:var(--text3);font-size:.9rem;padding:2px 0}
+
+/* NAV */
+.nav{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;margin:1.5rem 0 2.5rem;position:sticky;top:0;z-index:100;background:rgba(10,12,16,.88);backdrop-filter:blur(14px);padding:.7rem 0;border-bottom:1px solid var(--border)}
+.nav a{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:.35rem .7rem;font-size:.72rem;color:var(--text2);text-decoration:none;font-weight:500;transition:all .15s}
+.nav a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.nav a.new-pill{border-color:rgba(123,92,252,.4);color:var(--accent2)}
+
+/* SECTIONS */
+section{margin:2.5rem 0 3.5rem}
+section h2{font-family:'DM Serif Display',serif;font-size:1.45rem;margin-bottom:.3rem;display:flex;align-items:center;gap:.55rem}
+.num{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-family:'DM Sans';font-weight:700;flex-shrink:0}
+.num.new{background:linear-gradient(135deg,var(--accent2),#a855f7)}
+.sdesc{color:var(--text2);margin-bottom:1.2rem;font-size:.87rem}
+
+/* TABLE */
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface);margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.79rem}
+thead{background:var(--surface2)}
+th{padding:.6rem .55rem;text-align:left;font-weight:600;color:var(--text2);text-transform:uppercase;font-size:.66rem;letter-spacing:.04em;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:.5rem .55rem;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover{background:rgba(76,141,255,.025)}
+.mn{font-weight:600;color:var(--text);white-space:nowrap}
+.ms{color:var(--text3);font-size:.68rem;display:block}
+
+/* TAGS */
+.t{display:inline-block;padding:.1rem .4rem;border-radius:4px;font-size:.65rem;font-weight:600}
+.t.ch{background:rgba(45,212,160,.1);color:var(--green)}
+.t.md{background:rgba(245,191,36,.1);color:var(--yellow)}
+.t.pr{background:rgba(240,101,101,.1);color:var(--red)}
+.t.bt{background:linear-gradient(135deg,rgba(123,92,252,.12),rgba(76,141,255,.12));color:var(--accent2);border:1px solid rgba(123,92,252,.2)}
+.t.gd{background:rgba(45,212,160,.1);color:var(--green)}
+.t.ex{background:rgba(76,141,255,.1);color:var(--accent)}
+.t.os{background:rgba(34,211,238,.08);color:var(--accent3);border:1px solid rgba(34,211,238,.15)}
+.t.tp{background:linear-gradient(135deg,rgba(123,92,252,.15),rgba(76,141,255,.15));color:#a78bfa;border:1px solid rgba(167,139,250,.2)}
+
+/* NOTE */
+.note{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:.85rem 1rem;margin:1rem 0;font-size:.83rem;color:var(--text2)}
+.note b{color:var(--text)}
+.note.warn{border-left-color:var(--yellow)}
+.note.tip{border-left-color:var(--green)}
+.note.new{border-left-color:var(--accent2);background:rgba(123,92,252,.03)}
+
+/* TIER CARDS */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:1.5rem 0}
+.tc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.3rem;position:relative;overflow:hidden}
+.tc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.tc.bud::before{background:var(--green)}
+.tc.bal::before{background:var(--yellow)}
+.tc.pre::before{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.tc h3{font-family:'DM Serif Display',serif;font-size:1.05rem;margin-bottom:.15rem}
+.tc .pr{font-size:1.5rem;font-weight:700;font-family:'JetBrains Mono',monospace;margin:.35rem 0}
+.tc .pr span{font-size:.78rem;color:var(--text2);font-weight:400}
+.tc .pr.g{color:var(--green)}.tc .pr.y{color:var(--yellow)}.tc .pr.p{color:var(--accent2)}
+.tc ul{list-style:none;margin-top:.5rem}
+.tc li{padding:.2rem 0;color:var(--text2);font-size:.8rem;padding-left:1rem;position:relative}
+.tc li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:.72rem}
+
+/* 2-COL */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+
+/* COST GRID */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem;margin:1.2rem 0}
+.ci{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem;text-align:center}
+.ci .cl{font-size:.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
+.ci .cv{font-size:1.3rem;font-weight:700;font-family:'JetBrains Mono',monospace;margin:.2rem 0}
+.ci .cs{font-size:.73rem;color:var(--text2)}
+.ci.g .cv{color:var(--green)}.ci.y .cv{color:var(--yellow)}.ci.p .cv{color:var(--accent2)}
+
+/* VERDICT */
+.verdict{background:linear-gradient(135deg,rgba(76,141,255,.05),rgba(123,92,252,.05));border:1px solid rgba(76,141,255,.18);border-radius:12px;padding:1.4rem;margin:1.5rem 0}
+.verdict h3{font-family:'DM Serif Display',serif;font-size:1.15rem;margin-bottom:.5rem}
+.verdict p{color:var(--text2);font-size:.86rem;margin-bottom:.4rem}
+
+/* 3-category cards */
+.cat3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1.2rem 0}
+.catcard{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem;position:relative;overflow:hidden}
+.catcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.catcard.c1::before{background:var(--accent2)}.catcard.c2::before{background:var(--orange)}.catcard.c3::before{background:var(--green)}
+.catcard h4{font-family:'DM Serif Display',serif;font-size:.98rem;margin-bottom:.15rem}
+.catcard .sub{font-size:.75rem;color:var(--text3);margin-bottom:.6rem}
+.catcard .item{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;border-bottom:1px solid var(--border);font-size:.78rem}
+.catcard .item:last-child{border-bottom:none}
+.catcard .item .name{font-weight:500}
+.catcard .item .price{color:var(--text2);font-family:'JetBrains Mono',monospace;font-size:.72rem}
+
+@media(max-width:800px){
+  .wrap{padding:1rem}
+  table{font-size:.71rem}
+  th,td{padding:.4rem .3rem}
+  .tgrid,.twocol,.cat3{grid-template-columns:1fr}
+  .pipe-row{flex-direction:column;align-items:stretch}
+  .pipe-label{width:auto;text-align:left;padding:0;margin-bottom:2px}
+  .parr{display:none}
+  .cgrid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1>Script-to-Video Platform<br><em>Complete AI Model Guide — 2026</em></h1>
+  <p>Pricing &amp; quality breakdown of every AI model across the full 8-step video production pipeline. Built for Grade 1–12 academic content at scale. Now includes the critical editing, orchestration &amp; render layers.</p>
+  <div class="badges">
+    <span class="hl">🎓 K-12 Education Focus</span>
+    <span>📊 March 2026 Prices</span>
+    <span>🔗 API-First</span>
+    <span>💰 Budget → Premium Tiers</span>
+    <span class="hl">✨ Updated: Full Pipeline</span>
+  </div>
+</div>
+
+<!-- PIPELINE VISUAL -->
+<div class="pipeline">
+  <div style="font-size:.7rem;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;text-align:center">Complete 8-Step Pipeline</div>
+  <div class="pipe-row">
+    <span class="pipe-label">Assets</span>
+    <div class="pstep"><div class="sl">Step 1</div><div class="sn">📝 Script</div></div><div class="parr">→</div>
+    <div class="pstep"><div class="sl">Step 2</div><div class="sn">🎙️ Voice</div></div><div class="parr">→</div>
+    <div class="pstep"><div class="sl">Step 3</div><div class="sn">🖼️ Images</div></div><div class="parr">→</div>
+    <div class="pstep"><div class="sl">Step 4</div><div class="sn">🎬 Video</div></div><div class="parr">→</div>
+    <div class="pstep"><div class="sl">Step 5</div><div class="sn">🧑‍🏫 Avatar</div></div>
+  </div>
+  <div class="pipe-down">↓ all assets feed into ↓</div>
+  <div class="pipe-row">
+    <span class="pipe-label">Assembly</span>
+    <div class="pstep new"><div class="sl">Step 6 ✨</div><div class="sn">✂️ AI Edit + Compose</div></div><div class="parr">→</div>
+    <div class="pstep new"><div class="sl">Step 7 ✨</div><div class="sn">⚙️ Orchestration</div></div><div class="parr">→</div>
+    <div class="pstep new"><div class="sl">Step 8 ✨</div><div class="sn">🎞️ Render + Deliver</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#s1">① Script</a>
+  <a href="#s2">② Voice</a>
+  <a href="#s3">③ Images</a>
+  <a href="#s4">④ Video Gen</a>
+  <a href="#s5">⑤ Avatar</a>
+  <a href="#s6" class="new-pill">⑥ AI Editing ✨</a>
+  <a href="#s7" class="new-pill">⑦ Orchestration ✨</a>
+  <a href="#s8" class="new-pill">⑧ Render ✨</a>
+  <a href="#s9">⑨ Total Cost</a>
+  <a href="#s10">⑩ Recommendations</a>
+</nav>
+
+<!-- ═══════════════════ 1. SCRIPT ═══════════════════ -->
+<section id="s1">
+<h2><span class="num">1</span> Script Generation — LLM Models</h2>
+<p class="sdesc">For lesson scripts, quiz questions, and educational narratives. A 5-min lesson ≈ 1,500 words ≈ ~2K tokens input + ~2K output.</p>
+<div class="tw"><table>
+<thead><tr><th>Model</th><th>Provider</th><th>Input / 1M tok</th><th>Output / 1M tok</th><th>Cost / 5-min Script</th><th>Quality</th><th>Price Tier</th><th>Best For (Edu)</th></tr></thead>
+<tbody>
+<tr><td><span class="mn">Gemini 2.5 Flash</span></td><td>Google</td><td>$0.15</td><td>$0.60</td><td>~$0.002</td><td><span class="t gd">Good+</span></td><td><span class="t ch">💚 Cheapest</span></td><td>Bulk lesson drafts, quizzes</td></tr>
+<tr><td><span class="mn">DeepSeek V3</span><span class="ms">Open Source</span></td><td>DeepSeek</td><td>$0.27</td><td>$1.10</td><td>~$0.003</td><td><span class="t gd">Great</span></td><td><span class="t ch">💚 Cheap</span> <span class="t os">OSS</span></td><td>Self-host, multilingual</td></tr>
+<tr><td><span class="mn">GPT-4.1 mini</span></td><td>OpenAI</td><td>$0.40</td><td>$1.60</td><td>~$0.004</td><td><span class="t gd">Great</span></td><td><span class="t ch">💚 Cheap</span></td><td>Structured lessons, fast</td></tr>
+<tr><td><span class="mn">Claude 3.5 Haiku</span></td><td>Anthropic</td><td>$0.80</td><td>$4.00</td><td>~$0.010</td><td><span class="t gd">Great</span></td><td><span class="t ch">💚 Cheap</span></td><td>Clean formatting</td></tr>
+<tr><td><span class="mn">Gemini 2.5 Pro</span></td><td>Google</td><td>$1.25</td><td>$10.00</td><td>~$0.024</td><td><span class="t ex">Excellent</span></td><td><span class="t md">🟡 Mid</span></td><td>Long context, multi-subject</td></tr>
+<tr><td><span class="mn">GPT-4.1</span></td><td>OpenAI</td><td>$2.00</td><td>$8.00</td><td>~$0.020</td><td><span class="t ex">Excellent</span></td><td><span class="t md">🟡 Mid</span></td><td>Complex lesson plans</td></tr>
+<tr><td><span class="mn">Claude Sonnet 4.6</span></td><td>Anthropic</td><td>$3.00</td><td>$15.00</td><td>~$0.034</td><td><span class="t ex">Excellent</span></td><td><span class="t md">🟡 Mid</span></td><td>Nuanced pedagogy, tone</td></tr>
+<tr><td><span class="mn">Claude Opus 4.6</span></td><td>Anthropic</td><td>$15.00</td><td>$75.00</td><td>~$0.18</td><td><span class="t tp">🏆 Top</span></td><td><span class="t pr">🔴 Premium</span></td><td>Master curriculum design</td></tr>
+<tr><td><span class="mn">GPT-4.5</span></td><td>OpenAI</td><td>$75.00</td><td>$150.00</td><td>~$0.45</td><td><span class="t tp">🏆 Top</span></td><td><span class="t pr">🔴 Premium</span></td><td>Creative, nuanced scripts</td></tr>
+<tr><td><span class="mn">Llama 4 Maverick</span><span class="ms">Open Source</span></td><td>Meta</td><td colspan="2">Free (self-host)</td><td>GPU cost only</td><td><span class="t gd">Good+</span></td><td><span class="t os">OSS Free</span></td><td>Zero API cost w/ GPUs</td></tr>
+</tbody></table></div>
+<div class="note tip"><b>💡 Edu Strategy:</b> Use <b>Gemini 2.5 Flash</b> or <b>GPT-4.1 mini</b> for bulk first-drafts at ₹0.15–₹0.35 per script. Run a <b>Claude Sonnet 4.6</b> polish pass for tone &amp; pedagogy. Total: ~₹3 per finalized 5-min script.</div>
+</section>
+
+<!-- ═══════════════════ 2. TTS ═══════════════════ -->
+<section id="s2">
+<h2><span class="num">2</span> Text-to-Speech — Voice-Over Narration</h2>
+<p class="sdesc">A 5-min lesson ≈ 750 words ≈ ~5,000 characters. Prices per 1M characters (~30 hrs audio) and per single 5-min lesson.</p>
+<div class="tw"><table>
+<thead><tr><th>Service</th><th>Model / Tier</th><th>Per 1M chars</th><th>Per 5-min Lesson</th><th>Voice Quality</th><th>Languages</th><th>Hindi/Telugu?</th><th>Best For</th></tr></thead>
+<tbody>
+<tr><td><span class="mn">Speechmatics</span></td><td>Neural</td><td>$11</td><td>~$0.055</td><td><span class="t gd">Good</span></td><td>English only</td><td>❌</td><td>Cheapest neural English</td></tr>
+<tr><td><span class="mn">Azure Speech</span></td><td>Neural TTS</td><td>$15</td><td>~$0.075</td><td><span class="t gd">Good+</span></td><td>140+ / 500+ voices</td><td>✅ Yes</td><td>Best for Indian langs at scale</td></tr>
+<tr><td><span class="mn">Google Cloud TTS</span></td><td>Neural2</td><td>$16</td><td>~$0.08</td><td><span class="t gd">Good+</span></td><td>50+</td><td>✅ Yes</td><td>Multi-language, GCP native</td></tr>
+<tr><td><span class="mn">Amazon Polly</span></td><td>Neural</td><td>$16</td><td>~$0.08</td><td><span class="t gd">Good</span></td><td>30+</td><td>✅ Hindi</td><td>AWS ecosystem</td></tr>
+<tr><td><span class="mn">OpenAI TTS</span></td><td>tts-1</td><td>$15</td><td>~$0.075</td><td><span class="t gd">Good+</span></td><td>50+</td><td>⚠️ Limited</td><td>Simple GPT integration</td></tr>
+<tr><td><span class="mn">OpenAI TTS</span></td><td>tts-1-hd</td><td>$30</td><td>~$0.15</td><td><span class="t ex">Excellent</span></td><td>50+</td><td>⚠️ Limited</td><td>Premium English narration</td></tr>
+<tr><td><span class="mn">Azure Speech</span></td><td>HD V2 Neural</td><td>$30</td><td>~$0.15</td><td><span class="t ex">Excellent</span></td><td>140+</td><td>✅ Yes</td><td>Premium + Indian langs</td></tr>
+<tr><td><span class="mn">Resemble AI</span></td><td>Custom Clone</td><td>~$50/mo + use</td><td>~$0.20</td><td><span class="t ex">Excellent</span></td><td>24+</td><td>⚠️</td><td>Clone your teacher voice</td></tr>
+<tr><td><span class="mn">ElevenLabs</span></td><td>V3 (Pro $99/mo)</td><td>~$99</td><td>~$0.50</td><td><span class="t tp">🏆 Best</span></td><td>74+</td><td>✅ V3</td><td>Ultra-realistic, emotional</td></tr>
+<tr><td><span class="mn">ElevenLabs</span></td><td>V3 (Scale $330/mo)</td><td>~$66</td><td>~$0.33</td><td><span class="t tp">🏆 Best</span></td><td>74+</td><td>✅ V3</td><td>Volume premium narration</td></tr>
+</tbody></table></div>
+<div class="twocol">
+<div class="note tip"><b>💚 Budget Pick:</b> <b>Azure Neural TTS</b> — $15/1M chars, supports Hindi, Telugu, Tamil, Kannada natively. 1,000 lessons ≈ ₹6,300.</div>
+<div class="note"><b>🏆 Quality King:</b> <b>ElevenLabs V3</b> — MOS 4.14, inline emotion control via audio tags. 1,000 lessons ≈ ₹27,500.</div>
+</div>
+</section>
+
+<!-- ═══════════════════ 3. IMAGES ═══════════════════ -->
+<section id="s3">
+<h2><span class="num">3</span> Image Generation — Illustrations &amp; Diagrams</h2>
+<p class="sdesc">Scene backgrounds, character illustrations, labeled diagrams, infographics. A 5-min lesson needs ~8–15 images.</p>
+<div class="tw"><table>
+<thead><tr><th>Model</th><th>Provider</th><th>Per Image</th><th>Per Lesson (12 img)</th><th>Quality (Elo)</th><th>Text in Image</th><th>Speed</th><th>Best For (Edu)</th></tr></thead>
+<tbody>
+<tr><td><span class="mn">GPT Image 1 Mini</span><span class="ms">Low quality</span></td><td>OpenAI</td><td>$0.005</td><td>$0.06</td><td><span class="t gd">~1,150</span></td><td><span class="t ex">Great</span></td><td>Fast</td><td>Bulk thumbnails</td></tr>
+<tr><td><span class="mn">Flux 2 Schnell</span></td><td>Black Forest</td><td>$0.015</td><td>$0.18</td><td><span class="t gd">~1,200</span></td><td><span class="t md">Fair</span></td><td>V. Fast</td><td>Quick scene backgrounds</td></tr>
+<tr><td><span class="mn">Imagen 4 Fast</span></td><td>Google</td><td>$0.02</td><td>$0.24</td><td><span class="t gd">~1,220</span></td><td><span class="t gd">Good</span></td><td>Fast</td><td>⭐ Best budget-quality ratio</td></tr>
+<tr><td><span class="mn">Flux 2 Dev</span></td><td>Black Forest</td><td>$0.025</td><td>$0.30</td><td><span class="t gd">~1,230</span></td><td><span class="t md">Fair</span></td><td>Mod</td><td>Fine-tunable for edu style</td></tr>
+<tr><td><span class="mn">Midjourney V8</span></td><td>Midjourney</td><td>~$0.033</td><td>$0.40</td><td><span class="t tp">🏆 Top</span></td><td><span class="t md">Fair</span></td><td>5x faster</td><td>Beautiful artistic scenes</td></tr>
+<tr><td><span class="mn">Ideogram 3.0</span></td><td>Ideogram</td><td>$0.04</td><td>$0.48</td><td><span class="t gd">~1,218</span></td><td><span class="t tp">🏆 Best</span></td><td>Mod</td><td>⭐ Labeled diagrams, formulas</td></tr>
+<tr><td><span class="mn">Recraft V4</span></td><td>Recraft</td><td>$0.04</td><td>$0.48</td><td><span class="t ex">HF #1</span></td><td><span class="t ex">Excellent</span></td><td>Fast</td><td>SVG vectors, clean diagrams</td></tr>
+<tr><td><span class="mn">GPT Image 1.5</span></td><td>OpenAI</td><td>$0.04–$0.17</td><td>$0.48–$2.04</td><td><span class="t tp">~1,264</span></td><td><span class="t tp">🏆 Best</span></td><td>Mod</td><td>Complex labeled infographics</td></tr>
+<tr><td><span class="mn">Flux 2 Pro v1.1</span></td><td>Black Forest</td><td>$0.055</td><td>$0.66</td><td><span class="t tp">~1,265</span></td><td><span class="t gd">Good</span></td><td>Mod</td><td>Photorealistic scenes</td></tr>
+<tr><td><span class="mn">Stable Diffusion 3.5</span><span class="ms">Self-hosted</span></td><td>Stability</td><td>Free (GPU)</td><td>GPU cost</td><td><span class="t gd">~1,150</span></td><td><span class="t md">Poor</span></td><td>15s</td><td>Custom fine-tuned edu style</td></tr>
+</tbody></table></div>
+<div class="note tip"><b>💡 Edu Strategy:</b> Use <b>Imagen 4 Fast</b> ($0.02) for scene backgrounds + <b>Ideogram 3.0</b> or <b>GPT Image 1.5</b> for labeled diagrams (they render text accurately — critical for math/science). ~₹20/lesson (budget) to ₹85/lesson (premium).</div>
+</section>
+
+<!-- ═══════════════════ 4. VIDEO GEN ═══════════════════ -->
+<section id="s4">
+<h2><span class="num">4</span> Video Generation — Animated Clips &amp; Scenes</h2>
+<p class="sdesc">Animated explanations, scene transitions, visual demos. A 5-min edu video typically uses 6–10 short clips (5–10s each) mixed with static images.</p>
+<div class="tw"><table>
+<thead><tr><th>Model</th><th>Provider</th><th>Per Second</th><th>Per 10s Clip</th><th>8 Clips Cost</th><th>Max Len</th><th>Resolution</th><th>Quality</th><th>Audio?</th><th>Best For</th></tr></thead>
+<tbody>
+<tr><td><span class="mn">Wan 2.2 T2V</span><span class="ms">SiliconFlow</span></td><td>Wan-AI</td><td>~$0.04</td><td>~$0.29</td><td>$2.32</td><td>5s</td><td>720p</td><td><span class="t gd">Good</span></td><td>❌</td><td>Cheapest bulk B-roll</td></tr>
+<tr><td><span class="mn">Seedance 1.5 Pro</span></td><td>ByteDance</td><td>$0.025</td><td>~$0.26</td><td>$2.08</td><td>5–10s</td><td>720p</td><td><span class="t gd">Good+</span></td><td>✅</td><td>Budget clips with audio</td></tr>
+<tr><td><span class="mn">Kling 2.6</span></td><td>Kuaishou</td><td>$0.07</td><td>$0.70</td><td>$5.60</td><td>2 min</td><td>1080p</td><td><span class="t ex">Excellent</span></td><td>✅</td><td>⭐ Best price-to-quality</td></tr>
+<tr><td><span class="mn">Kling 3.0 Pro</span></td><td>Kuaishou</td><td>$0.224</td><td>$2.24</td><td>$17.92</td><td>15s</td><td>1080p</td><td><span class="t ex">Excellent+</span></td><td>✅</td><td>Fluid motion, character</td></tr>
+<tr><td><span class="mn">Sora 2</span></td><td>OpenAI</td><td>$0.10</td><td>$1.00</td><td>$8.00</td><td>20s</td><td>1080p</td><td><span class="t ex">Excellent</span></td><td>✅</td><td>Cinematic, physics-aware</td></tr>
+<tr><td><span class="mn">Runway Gen-4.5</span></td><td>Runway</td><td>Varied</td><td>~$0.50–$2.50</td><td>$4–$20</td><td>10s</td><td>1080p</td><td><span class="t ex">Excellent</span></td><td>❌</td><td>Creative control</td></tr>
+<tr><td><span class="mn">Luma Ray3</span></td><td>Luma</td><td>Credits</td><td>~$1.00</td><td>$8.00</td><td>10s</td><td>4K HDR</td><td><span class="t ex">Excellent</span></td><td>✅</td><td>Physics, HDR quality</td></tr>
+<tr><td><span class="mn">Google Veo 3.1</span></td><td>Google</td><td>Per-clip</td><td>~$2–$4</td><td>$16–$32</td><td>8s</td><td>4K</td><td><span class="t tp">🏆 Best</span></td><td>✅</td><td>Unbeatable realism + audio</td></tr>
+<tr><td><span class="mn">Pika 2.5</span></td><td>Pika</td><td>Credits</td><td>~$0.30–$0.50</td><td>$2.40–$4</td><td>3–5s</td><td>480–1080p</td><td><span class="t gd">Good</span></td><td>❌</td><td>Quick effects, transforms</td></tr>
+</tbody></table></div>
+<div class="note warn"><b>⚠️ Key Insight:</b> Use <b>80% animated stills</b> (pan/zoom on AI images — nearly free via composition layer) + <b>20% AI video clips</b> (for complex animations like cell division, orbits, reactions). Cuts video gen costs 5–10x.</div>
+</section>
+
+<!-- ═══════════════════ 5. AVATAR ═══════════════════ -->
+<section id="s5">
+<h2><span class="num">5</span> AI Avatar / Talking-Head Platforms</h2>
+<p class="sdesc">Optional: virtual teacher presenting lessons. All-in-one platforms (not just models).</p>
+<div class="tw"><table>
+<thead><tr><th>Platform</th><th>Entry Price</th><th>Video Mins / Mo</th><th>Custom Avatar</th><th>Languages</th><th>Quality</th><th>LMS Export?</th><th>Best For</th></tr></thead>
+<tbody>
+<tr><td><span class="mn">HeyGen</span><span class="ms">Creator</span></td><td>$24/mo</td><td>Unlimited</td><td>Photo avatar free</td><td>175+</td><td><span class="t tp">🏆 Avatar IV</span></td><td>✅ Business+</td><td>⭐ Best value for volume</td></tr>
+<tr><td><span class="mn">HeyGen</span><span class="ms">Business</span></td><td>$149/mo</td><td>Unlimited</td><td>5 custom</td><td>175+</td><td><span class="t tp">🏆 Ultra-real</span></td><td>✅ SCORM</td><td>Team production, L&amp;D</td></tr>
+<tr><td><span class="mn">Synthesia</span><span class="ms">Starter</span></td><td>$18/mo</td><td>10 min</td><td>+$1,000/yr</td><td>160+</td><td><span class="t ex">Professional</span></td><td>✅ Enterprise</td><td>Enterprise training</td></tr>
+<tr><td><span class="mn">Synthesia</span><span class="ms">Creator</span></td><td>$69/mo</td><td>~30 min</td><td>3 included</td><td>160+</td><td><span class="t ex">Expressive</span></td><td>✅</td><td>Regular edu content</td></tr>
+<tr><td><span class="mn">Colossyan</span></td><td>~$62/mo</td><td>Flexible</td><td>Instant avatars</td><td>120+</td><td><span class="t ex">Good+</span></td><td>✅ SCORM</td><td>Interactive quizzes</td></tr>
+<tr><td><span class="mn">D-ID</span></td><td>$5.90/mo</td><td>5 min</td><td>Photo-to-avatar</td><td>100+</td><td><span class="t gd">Good</span></td><td>❌</td><td>Cheapest talking-head</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ═══════════════════ 6. AI EDITING + COMPOSE ═══════════════════ -->
+<section id="s6">
+<h2><span class="num new">6</span> AI Editing + Composition — The Missing Glue Layer ✨</h2>
+<p class="sdesc">This is the critical step that assembles scattered assets (audio, images, clips, avatar) into a timeline with transitions, captions, zoom/pan, and music. Without this, you just have raw files.</p>
+
+<div class="cat3">
+<div class="catcard c1">
+  <h4>End-to-End Platforms</h4>
+  <div class="sub">Script in → final video out. Least control, fastest start.</div>
+  <div class="item"><span class="name">Fliki</span><span class="price">$28/mo · 180 min</span></div>
+  <div class="item"><span class="name">Pictory</span><span class="price">$19/mo · 200 min</span></div>
+  <div class="item"><span class="name">InVideo AI</span><span class="price">$25/mo · 15-min exports</span></div>
+  <div class="item"><span class="name">Descript</span><span class="price">$24/mo · transcript edit</span></div>
+  <div class="item"><span class="name">Kapwing</span><span class="price">$24/mo · AI timeline</span></div>
+  <div class="item"><span class="name">VEED.io</span><span class="price">$18/mo · auto captions</span></div>
+</div>
+<div class="catcard c2">
+  <h4>API Composition Engines</h4>
+  <div class="sub">Send JSON timeline → get rendered MP4. Best for automation.</div>
+  <div class="item"><span class="name">Shotstack</span><span class="price">$0.20/min rendered</span></div>
+  <div class="item"><span class="name">Creatomate</span><span class="price">$0.15/min rendered</span></div>
+  <div class="item"><span class="name">JSON2Video</span><span class="price">$0.10/min rendered</span></div>
+  <div class="item"><span class="name">Rendi (FFmpeg API)</span><span class="price">$0.05/min rendered</span></div>
+  <div class="item"><span class="name">Bannerbear</span><span class="price">$49/mo · templates</span></div>
+  <div class="item"><span class="name">Plainly</span><span class="price">Custom · AE templates</span></div>
+</div>
+<div class="catcard c3">
+  <h4>Code Frameworks</h4>
+  <div class="sub">Full control, self-hosted. Zero per-video cost at scale.</div>
+  <div class="item"><span class="name">Remotion (React)</span><span class="price">Free / $100/mo co.</span></div>
+  <div class="item"><span class="name">MoviePy (Python)</span><span class="price">Free · OSS</span></div>
+  <div class="item"><span class="name">FFmpeg (CLI)</span><span class="price">Free · OSS</span></div>
+  <div class="item"><span class="name">Editly (JSON+FFmpeg)</span><span class="price">Free · OSS</span></div>
+  <div class="item"><span class="name">Pillow + Cairo</span><span class="price">Free · OSS</span></div>
+</div>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Tool</th><th>Type</th><th>Cost / 5-min Video</th><th>Custom AI Assets?</th><th>API?</th><th>Transitions</th><th>Captions</th><th>Ken Burns</th><th>Best For (Edu)</th></tr></thead>
+<tbody>
+<tr><td><span class="mn">Fliki</span></td><td>End-to-End</td><td>~₹13 ($0.16)</td><td>❌ Stock only</td><td>✅</td><td>Auto</td><td>✅ Auto</td><td>✅</td><td>Quick prototype, testing</td></tr>
+<tr><td><span class="mn">Pictory</span></td><td>End-to-End</td><td>~₹52 ($0.63)</td><td>⚠️ Upload only</td><td>❌</td><td>Auto</td><td>✅ Auto</td><td>✅</td><td>Blog-to-video repurpose</td></tr>
+<tr><td><span class="mn">InVideo AI</span></td><td>End-to-End</td><td>~₹42 ($0.50)</td><td>⚠️ Upload only</td><td>❌</td><td>Auto</td><td>✅ Auto</td><td>✅</td><td>Marketing, social clips</td></tr>
+<tr><td><span class="mn">Descript</span></td><td>Editor+AI</td><td>~₹33 ($0.40)</td><td>✅ Import</td><td>⚠️ Limited</td><td>Manual+AI</td><td>✅ Auto</td><td>Manual</td><td>Edit via transcript</td></tr>
+<tr><td><span class="mn">Shotstack</span></td><td>API Engine</td><td>~₹84 ($1.00)</td><td>✅ Full control</td><td>✅ JSON API</td><td>✅ Code</td><td>✅ Overlay</td><td>✅ Code</td><td>⭐ Best for automated pipeline</td></tr>
+<tr><td><span class="mn">Creatomate</span></td><td>API Engine</td><td>~₹63 ($0.75)</td><td>✅ Full control</td><td>✅ JSON API</td><td>✅ Keyframes</td><td>✅ Overlay</td><td>✅ Code</td><td>⭐ Better animations than Shotstack</td></tr>
+<tr><td><span class="mn">JSON2Video</span></td><td>API Engine</td><td>~₹42 ($0.50)</td><td>✅ Full control</td><td>✅ JSON API</td><td>✅ Basic</td><td>✅ Overlay</td><td>✅</td><td>Budget API composition</td></tr>
+<tr><td><span class="mn">Rendi</span></td><td>FFmpeg API</td><td>~₹21 ($0.25)</td><td>✅ Full control</td><td>✅ FFmpeg</td><td>✅ FFmpeg</td><td>✅ FFmpeg</td><td>✅</td><td>Cheapest cloud render</td></tr>
+<tr><td><span class="mn">Remotion</span></td><td>Framework</td><td>~₹0 (self-host)</td><td>✅ Total control</td><td>✅ React</td><td>✅ CSS/JS</td><td>✅ Component</td><td>✅ Code</td><td>🏆 Zero cost, max control</td></tr>
+<tr><td><span class="mn">MoviePy</span></td><td>Library</td><td>~₹0 (self-host)</td><td>✅ Total control</td><td>✅ Python</td><td>✅ Code</td><td>✅ Code</td><td>✅ Code</td><td>Python-native pipeline</td></tr>
+<tr><td><span class="mn">FFmpeg</span></td><td>CLI</td><td>~₹0 (self-host)</td><td>✅ Total control</td><td>✅ CLI</td><td>✅ Filters</td><td>✅ Drawtext</td><td>✅ Zoompan</td><td>Maximum performance</td></tr>
+</tbody></table></div>
+
+<div class="note new"><b>✨ Key Insight — 3 Tiers of Composition:</b><br>
+<b>Tier 1 — End-to-End ($18–28/mo):</b> Great for prototyping. Limitation: you can't feed custom AI-generated images/clips; they auto-pick stock media. You'll outgrow these.<br>
+<b>Tier 2 — API Engines ($0.10–0.25/min):</b> Sweet spot for automation. Send JSON timeline → get MP4. Shotstack and Creatomate both support webhooks, Zapier, and programmatic control. Best if you want fast launch without managing render infrastructure.<br>
+<b>Tier 3 — Code Frameworks (Free):</b> Maximum control, zero per-video cost. Remotion (React) or MoviePy (Python) for the composition + FFmpeg for encoding. Requires more dev time but scales infinitely at zero marginal cost.
+</div>
+</section>
+
+<!-- ═══════════════════ 7. ORCHESTRATION ═══════════════════ -->
+<section id="s7">
+<h2><span class="num new">7</span> Workflow Orchestration — Automation Engine ✨</h2>
+<p class="sdesc">The brain that triggers each step: "script ready → call TTS → generate images in parallel → when all assets land → trigger composition → upload final video."</p>
+
+<div class="tw"><table>
+<thead><tr><th>Tool</th><th>Type</th><th>Price</th><th>Parallel Exec?</th><th>API Triggers?</th><th>Error Retry?</th><th>Best For</th></tr></thead>
+<tbody>
+<tr><td><span class="mn">n8n</span><span class="ms">Self-hosted</span></td><td>Workflow Engine</td><td>Free (self-host) / $24/mo cloud</td><td>✅ Yes</td><td>✅ Webhook + HTTP</td><td>✅ Built-in</td><td>⭐ Best for self-hosted pipeline</td></tr>
+<tr><td><span class="mn">Make (Integromat)</span></td><td>Workflow Engine</td><td>$9/mo (10K ops)</td><td>✅ Yes</td><td>✅ Webhook + HTTP</td><td>✅ Built-in</td><td>Visual builder, fast setup</td></tr>
+<tr><td><span class="mn">Zapier</span></td><td>Workflow Engine</td><td>$20/mo (750 tasks)</td><td>⚠️ Limited</td><td>✅ Webhook</td><td>⚠️ Basic</td><td>Simple 2-3 step chains</td></tr>
+<tr><td><span class="mn">Temporal</span></td><td>Code Orchestrator</td><td>Free (self-host) / Cloud pricing</td><td>✅ Advanced</td><td>✅ SDK</td><td>✅ Durable</td><td>Complex, fault-tolerant pipelines</td></tr>
+<tr><td><span class="mn">Apache Airflow</span></td><td>DAG Scheduler</td><td>Free (self-host)</td><td>✅ Yes</td><td>✅ Operators</td><td>✅ Built-in</td><td>Batch processing at scale</td></tr>
+<tr><td><span class="mn">BullMQ + Node.js</span></td><td>Job Queue</td><td>Free (self-host)</td><td>✅ Workers</td><td>✅ Code</td><td>✅ Built-in</td><td>Custom Node.js pipeline</td></tr>
+<tr><td><span class="mn">Celery + Python</span></td><td>Task Queue</td><td>Free (self-host)</td><td>✅ Workers</td><td>✅ Code</td><td>✅ Built-in</td><td>Custom Python pipeline</td></tr>
+</tbody></table></div>
+
+<div class="note tip"><b>💡 For Your Platform:</b> Start with <b>n8n (self-hosted)</b> — it's free, visual, and has pre-built nodes for HTTP/API calls, webhooks, and file handling. A typical edu-video workflow: Trigger → LLM script gen → parallel branch [TTS API + Image gen API + Video gen API] → wait for all → Shotstack/Remotion compose → upload to CDN. When you outgrow n8n, graduate to <b>Temporal</b> or <b>BullMQ</b> for production-grade durability.</div>
+</section>
+
+<!-- ═══════════════════ 8. RENDER ═══════════════════ -->
+<section id="s8">
+<h2><span class="num new">8</span> Render + Delivery — Final Output ✨</h2>
+<p class="sdesc">Encoding the final MP4/WebM, adding watermarks, generating thumbnails, and delivering to CDN or LMS.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Tool</th><th>Type</th><th>Cost / 5-min Video</th><th>Formats</th><th>Cloud?</th><th>Speed</th><th>Best For</th></tr></thead>
+<tbody>
+<tr><td><span class="mn">FFmpeg (local)</span></td><td>Encoder</td><td>Free (CPU/GPU)</td><td>All formats</td><td>❌ Local</td><td>Real-time w/ GPU</td><td>Self-hosted, max control</td></tr>
+<tr><td><span class="mn">Shotstack Render</span></td><td>Cloud Render</td><td>$0.20/min ($1.00)</td><td>MP4, WebM, GIF</td><td>✅</td><td>~2x real-time</td><td>API-driven, no infra needed</td></tr>
+<tr><td><span class="mn">Creatomate Render</span></td><td>Cloud Render</td><td>$0.15/min ($0.75)</td><td>MP4, WebM, GIF</td><td>✅</td><td>~2x real-time</td><td>Better keyframe support</td></tr>
+<tr><td><span class="mn">Remotion Lambda</span></td><td>Serverless Render</td><td>~$0.02–0.05/min</td><td>MP4, WebM</td><td>✅ AWS</td><td>Parallel fast</td><td>⭐ Cheapest cloud render</td></tr>
+<tr><td><span class="mn">Remotion Cloud Run</span></td><td>Serverless Render</td><td>~$0.03/min</td><td>MP4, WebM</td><td>✅ GCP</td><td>Parallel fast</td><td>GCP ecosystem</td></tr>
+<tr><td><span class="mn">Cloudflare Stream</span></td><td>CDN + Encode</td><td>$1/1K min stored + $0.50/1K min viewed</td><td>HLS, DASH</td><td>✅</td><td>Fast</td><td>Delivery + adaptive streaming</td></tr>
+<tr><td><span class="mn">AWS MediaConvert</span></td><td>Cloud Transcode</td><td>$0.024/min (SD)</td><td>All formats</td><td>✅</td><td>Fast</td><td>Enterprise, multi-format</td></tr>
+<tr><td><span class="mn">Mux</span></td><td>Video API</td><td>$0.025/min encoded</td><td>HLS, MP4</td><td>✅</td><td>Fast</td><td>Developer-first video infra</td></tr>
+</tbody></table></div>
+
+<div class="note tip"><b>💡 Recommended Stack:</b> Use <b>Remotion Lambda</b> ($0.02–0.05/min) for rendering → <b>Cloudflare R2</b> (free egress) for storage → <b>Cloudflare Stream</b> or <b>Mux</b> for adaptive delivery to students. Total render + delivery cost: ~₹2–5 per 5-min video.</div>
+</section>
+
+<!-- ═══════════════════ 9. TOTAL COST ═══════════════════ -->
+<section id="s9">
+<h2><span class="num">9</span> Total Cost Per 5-Minute Lesson — Full Pipeline</h2>
+<p class="sdesc">Bottom-line cost across all 8 steps. Assumes: 5-min lesson, 12 images, 8 short video clips, AI narration, no avatar, composition + render included.</p>
+
+<div class="tgrid">
+<div class="tc bud">
+  <h3>💚 Budget Tier</h3>
+  <p style="color:var(--text2);font-size:.8rem">"Maximum volume, minimum spend"</p>
+  <div class="pr g">₹40–70 <span>per 5-min video</span></div>
+  <ul>
+    <li><b>Script:</b> Gemini 2.5 Flash — ₹0.15</li>
+    <li><b>Voice:</b> Azure Neural TTS — ₹6.30</li>
+    <li><b>Images (12x):</b> Imagen 4 Fast — ₹20</li>
+    <li><b>Video (8 clips):</b> Wan 2.2 — ₹17</li>
+    <li><b>Compose:</b> Remotion (free) — ₹0</li>
+    <li><b>Orchestrate:</b> n8n self-host — ₹0</li>
+    <li><b>Render:</b> Remotion Lambda — ₹2</li>
+  </ul>
+  <div style="margin-top:.6rem;padding-top:.5rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--text2)">
+    <b>1,000 videos =</b> ₹40K–70K (~$480–840)<br>
+    <b>Quality:</b> Good for primary (Gr 1–5)
+  </div>
+</div>
+
+<div class="tc bal">
+  <h3>🟡 Balanced Tier</h3>
+  <p style="color:var(--text2);font-size:.8rem">"Great quality, reasonable spend"</p>
+  <div class="pr y">₹150–300 <span>per 5-min video</span></div>
+  <ul>
+    <li><b>Script:</b> GPT-4.1 mini + Sonnet polish — ₹3</li>
+    <li><b>Voice:</b> Azure HD V2 — ₹12.50</li>
+    <li><b>Images (12x):</b> GPT Image 1.5 + Ideogram — ₹60</li>
+    <li><b>Video (8 clips):</b> Kling 2.6 — ₹47</li>
+    <li><b>Compose:</b> Creatomate API — ₹63</li>
+    <li><b>Orchestrate:</b> n8n cloud — ₹2</li>
+    <li><b>Render:</b> included in Creatomate — ₹0</li>
+  </ul>
+  <div style="margin-top:.6rem;padding-top:.5rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--text2)">
+    <b>1,000 videos =</b> ₹1.5–3 Lakh (~$1,800–3,600)<br>
+    <b>Quality:</b> Professional for middle (Gr 6–10)
+  </div>
+</div>
+
+<div class="tc pre">
+  <h3>🏆 Premium Tier</h3>
+  <p style="color:var(--text2);font-size:.8rem">"Unbeatable quality, no compromises"</p>
+  <div class="pr p">₹600–1,400 <span>per 5-min video</span></div>
+  <ul>
+    <li><b>Script:</b> Claude Opus 4.6 — ₹15</li>
+    <li><b>Voice:</b> ElevenLabs V3 — ₹42</li>
+    <li><b>Images (12x):</b> Flux 2 Pro + MJ V8 — ₹100</li>
+    <li><b>Video (8 clips):</b> Veo 3.1 / Sora 2 — ₹350</li>
+    <li><b>Avatar:</b> HeyGen Avatar IV — ₹200</li>
+    <li><b>Compose:</b> Remotion — ₹0</li>
+    <li><b>Render:</b> Remotion Lambda — ₹4</li>
+  </ul>
+  <div style="margin-top:.6rem;padding-top:.5rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--text2)">
+    <b>1,000 videos =</b> ₹6–14 Lakh (~$7,200–16,800)<br>
+    <b>Quality:</b> Premium for senior (Gr 11–12)
+  </div>
+</div>
+</div>
+
+<div class="cgrid">
+  <div class="ci g"><div class="cl">Budget — 1K Videos</div><div class="cv">₹55K</div><div class="cs">~$660 total</div></div>
+  <div class="ci y"><div class="cl">Balanced — 1K Videos</div><div class="cv">₹2.2L</div><div class="cs">~$2,700 total</div></div>
+  <div class="ci p"><div class="cl">Premium — 1K Videos</div><div class="cv">₹10L</div><div class="cs">~$12,000 total</div></div>
+  <div class="ci"><div class="cl">Traditional — 1K Videos</div><div class="cv">₹5Cr+</div><div class="cs">~$600K+ (100x)</div></div>
+</div>
+</section>
+
+<!-- ═══════════════════ 10. RECOMMENDATIONS ═══════════════════ -->
+<section id="s10">
+<h2><span class="num">10</span> Final Recommendations — Optimal Stack</h2>
+
+<div class="verdict">
+<h3>🎯 Recommended Architecture for Your K-12 Platform</h3>
+<p>Model-agnostic pipeline with smart grade-level tiering. The composition + orchestration layers are where your competitive moat lives — everything else is swappable commodity APIs.</p>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>Pipeline Step</th><th>Cheapest Pick</th><th>Best Value ⭐</th><th>Quality King 🏆</th></tr></thead>
+<tbody>
+<tr><td><b>① Script</b></td><td>Gemini 2.5 Flash</td><td>GPT-4.1 mini + Sonnet polish</td><td>Claude Opus 4.6</td></tr>
+<tr><td><b>② Voice</b></td><td>Azure Neural ($0.075)</td><td>Azure HD V2 ($0.15)</td><td>ElevenLabs V3 ($0.50)</td></tr>
+<tr><td><b>③ Images</b></td><td>Imagen 4 Fast ($0.02)</td><td>Ideogram 3.0 + Imagen mix</td><td>GPT Image 1.5 + MJ V8</td></tr>
+<tr><td><b>④ Video</b></td><td>Wan 2.2 ($0.29/clip)</td><td>Kling 2.6 ($0.70/clip)</td><td>Google Veo 3.1 ($2–4)</td></tr>
+<tr><td><b>⑤ Avatar</b></td><td>D-ID ($5.90/mo)</td><td>HeyGen Creator ($24/mo)</td><td>HeyGen Business ($149/mo)</td></tr>
+<tr style="background:rgba(123,92,252,.04)"><td><b>⑥ Compose ✨</b></td><td>FFmpeg (free)</td><td>Creatomate ($0.15/min)</td><td>Remotion (free, max control)</td></tr>
+<tr style="background:rgba(123,92,252,.04)"><td><b>⑦ Orchestrate ✨</b></td><td>n8n self-host (free)</td><td>n8n cloud ($24/mo)</td><td>Temporal (fault-tolerant)</td></tr>
+<tr style="background:rgba(123,92,252,.04)"><td><b>⑧ Render ✨</b></td><td>FFmpeg local (free)</td><td>Remotion Lambda ($0.03/min)</td><td>Remotion Lambda + Mux CDN</td></tr>
+</tbody></table></div>
+
+<div class="note">
+<b>🏗️ Architecture Advice:</b> Build with <b>model-agnostic routing</b> — abstract each step behind an interface so you can swap models without changing logic. Use <b>fal.ai</b> (600+ models, single API) for video/image, <b>OpenRouter</b> for LLMs. This auto-gives access to newer, cheaper models as they launch.
+</div>
+
+<div class="note tip">
+<b>🎓 Smart Grade-Level Tiering:</b><br>
+• <b>Grades 1–5:</b> Budget tier — kids respond to colorful simple visuals, not photorealism<br>
+• <b>Grades 6–8:</b> Balanced tier — needs better diagrams (science, math) and clearer narration<br>
+• <b>Grades 9–10:</b> Balanced-to-Premium — complex topics need detailed illustrations<br>
+• <b>Grades 11–12:</b> Premium for key subjects (Physics, Chem, Bio) where visual accuracy matters
+</div>
+
+<div class="note warn">
+<b>⚡ Cost Optimization Tips:</b><br>
+• Use <b>80/20 rule:</b> 80% animated stills + 20% AI video clips = 5–10x savings<br>
+• Cache aggressively — reuse illustrations across chapters<br>
+• Batch API calls during off-peak hours<br>
+• Use <b>image-to-video</b> (not text-to-video) for more control<br>
+• Open-source models run on rented GPUs for even lower costs at scale<br>
+• <b>Re-evaluate every 3–6 months</b> — prices drop ~30–50% annually
+</div>
+
+<div class="note new">
+<b>🔑 Where Your Competitive Moat Lives:</b><br>
+The AI models (Steps 1–5) are commodities — anyone can call the same APIs. Your moat is in <b>Steps 6–8</b>:<br>
+• <b>Composition templates</b> — purpose-built edu video layouts with chapter markers, formula overlays, quiz breaks<br>
+• <b>Orchestration logic</b> — smart routing that picks budget models for Grade 1 and premium for Grade 12 automatically<br>
+• <b>Quality control</b> — automated checks: audio-visual sync, diagram accuracy, reading level matching<br>
+• Build these layers deeply. They're the hardest to replicate.
+</div>
+
+</section>
+
+<div style="text-align:center;padding:2rem 0;color:var(--text3);font-size:.75rem;border-top:1px solid var(--border);margin-top:2rem">
+  Prices verified March 2026 from official API docs &amp; aggregator platforms. Prices change frequently — verify before committing.<br>
+  INR conversions at ~₹84/USD. Actual costs vary by volume, region, and negotiated contracts.<br>
+  <span style="color:var(--accent2)">v2.0 — Updated with AI Editing, Orchestration &amp; Render layers</span>
+</div>
+
+</div>
+</body>
+</html>
